@@ -1,0 +1,63 @@
+<html>
+<head>
+    <link rel="stylesheet" href="homep.css">
+    <style>
+        body, html 
+        {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+        }
+        #bgVideo 
+        {
+            width: 100vw;  /* Full width */
+            height: 700px; /* Fixed height */
+            object-fit: cover; /* Ensures video covers the entire width */
+            position: relative; /* Change to relative for scrolling */
+            z-index: -1; /* Moves the video to the background */
+        }
+        #colorBar 
+        {
+            width: 100%; /* Full width */
+            height: 800px; /* Adjustable height */
+            background-color: #86a788; /* Color of the bar */
+            position: relative; /* Change to relative for scrolling */
+            z-index: 0; /* Below the form but above the video */
+        }
+        #form 
+        {
+            position: relative;
+            z-index: 1; /* Ensures form is above the video */
+            color: white; /* Text color */
+            margin-top: 10px; /* Space below the color bar */
+            padding: 20px; /* Add some padding for aesthetics */
+        }
+        #content {
+            padding: 20px; /* Add padding for the content */
+            height: 2000px; /* Example height to create scrollable content */
+            background-color: #f0f0f0; /* Light background for content area */
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="bgVideo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div id="colorBar"></div> <!-- Color bar added here -->
+
+    <form id="form">
+        <h1>Welcome to Rentify</h1>
+    </form>
+
+    <div id="content">
+        <h2>Scrollable Content</h2>
+        <p>This is an example of scrollable content. You can add more text, images, or any other elements here to make the page scrollable.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>...</p> <!-- Add more content as needed -->
+    </div>
+</body>
+</html>
+
+
