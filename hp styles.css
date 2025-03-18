@@ -1,0 +1,183 @@
+body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            /* Prevent horizontal scrolling */
+        }
+
+        .thevid {
+            box-shadow: 10px;
+        }
+
+        #bgVideo {
+            width: 100vw;
+            /* Full width */
+            height: 500px;
+            /* Fixed height */
+            object-fit: cover;
+            /* Ensures video covers the entire width */
+            position: relative;
+            /* Change to relative for scrolling */
+            z-index: -1;
+            /* Moves the video to the background */
+            /* box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
+        }
+
+        .midfont {
+            width: 100%;
+            /* Full width */
+            height: 180px;
+            /* Adjustable height */
+            background-color: #efe3d9;
+            /* Color of the bar */
+            position: relative;
+            display: flex;
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        #sharefont {
+            font-family: Brush Script MT;
+            font-size: 50px;
+            color: rgb(61, 45, 45);
+        }
+
+        .catalog {
+            /* margin: 30px; */
+            border-radius: 80px;
+        }
+
+      
+        .catalog {
+            position: relative;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .catalog img {
+            transition: filter 0.3s ease-in-out;
+        }
+
+        .catalog::after {
+            content: attr(data-hover-text);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 16px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+      
+        .catalog:hover::after {
+            opacity: 1;
+        }
+
+        .catalog:hover img {
+            filter: blur(4px);
+        }
+       
+
+        .container {
+            margin-left: 230px;
+            margin-top: 40px;
+        }
+
+        #colorBar {
+            width: 100%;
+            /* Full width */
+            height: 800px;
+            /* Adjustable height */
+            background-color: #86a788;
+            /* Color of the bar */
+            position: relative;
+            /* Change to relative for scrolling */
+            z-index: 0;
+            /* Below the form but above the video */
+            padding: 30px;
+        }
+
+
+
+        #form {
+            position: relative;
+            z-index: 1;
+            /* Ensures form is above the video */
+            color: white;
+            /* Text color */
+            margin-top: 10px;
+            /* Space below the color bar */
+            padding: 20px;
+            /* Add some padding for aesthetics */
+        }
+
+        #content {
+            padding: 20px;
+            /* Add padding for the content */
+            height: 2000px;
+            /* Example height to create scrollable content */
+            background-color: #f0f0f0;
+            /* Light background for content area */
+        }
+
+        .carousel-item {
+            text-align: center;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 0 15px;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .carousel-item h5 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .carousel-item p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .carousel-indicators li {
+            background-color: #007bff;
+        }
+
+        .carousel-control-prev, .carousel-control-next {
+            filter: invert(1);
+        }
+
+        .carousel-inner {
+            display: flex;
+            justify-content: center;
+        }
+
+        .carousel {
+            margin-top: 50px;
+        }
