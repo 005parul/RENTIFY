@@ -1,3 +1,7 @@
+<?php
+session_start();
+include('connect.php');
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,22 +14,47 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 
 
 
     <link rel="stylesheet" href="hp styles.css">
-    
+
 </head>
 
 <body>
     <nav>
+        <nav class="navbar navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="rentify-final-logo.jpg" alt="" width="40" height="40" class="d-inline-block align-text-top">
+                    <div style="text-align: center;">
+                <p style="font-size:20px; font-weight: bold;">
+                    Hello <?php
+                            if (isset($_SESSION['email'])) {
+                                $email = $_SESSION['email'];
+                                $query = mysqli_query($conn, "SELECT users.* FROM users WHERE users.email_id='$email'");
+
+                                while ($row = mysqli_fetch_array($query)) {
+                                    echo $row['username'];
+                                }
+                            }
+                            ?>
+                </p>
+                <a href="logout.php">Logout</a>
+            </div>
+                </a>
+            </div>
+        </nav>
         <div class="thevid">
             <video autoplay muted loop id="bgVideo">
                 <source src="bgVideo.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
+            
         </div>
+
+
     </nav>
     <div class="midfont">
         <h3 id="sharefont">Share with Care</h3>
@@ -68,7 +97,7 @@
     <div id="content">
         <div class="container">
             <h2 class="text-center my-5">What Our Customers Say</h2>
-        
+
             <div id="reviewCarousel" class="carousel slide" data-ride="carousel">
                 <!-- Carousel indicators -->
                 <ol class="carousel-indicators">
@@ -76,7 +105,7 @@
                     <li data-target="#reviewCarousel" data-slide-to="1"></li>
                     <li data-target="#reviewCarousel" data-slide-to="2"></li>
                 </ol>
-        
+
                 <!-- Carousel items -->
                 <div class="carousel-inner">
                     <div class="carousel-item active">
@@ -95,7 +124,7 @@
                         <p>"I had some questions, and customer support was quick to assist me. Highly recommend!"</p>
                     </div>
                 </div>
-        
+
                 <!-- Carousel controls -->
                 <a class="carousel-control-prev" href="#reviewCarousel" role="button" data-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -107,7 +136,7 @@
                 </a>
             </div>
         </div>
-        
+
         <!-- Bootstrap JS & Dependencies -->
         <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
