@@ -1,31 +1,105 @@
-body,
-        html {
+html, body {
+            height: 100%;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-            /* Prevent horizontal scrolling */
+            overflow-x: hidden; /* Prevents scrolling */
         }
 
-        .thevid {
-            box-shadow: 10px;
-        }
-
-        #bgVideo {
-            width: 100vw;
-            /* Full width */
+        /* Background Video */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width:100vh;
             height: 500px;
-            /* Fixed height */
-            object-fit: cover;
-            /* Ensures video covers the entire width */
-            position: relative;
-            /* Change to relative for scrolling */
-            z-index: -1;
-            /* Moves the video to the background */
-            /* box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
+            object-fit: contain;
+            z-index: -1; /* Keeps the video in the background */
         }
-      
+
         
+        /* Prevents video from stretching but still covers screen */
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            max-width: 100vh;
+            min-height: 500px;
+            /* width: auto;
+            height: auto; */
+            transform: translate(-50%, -50%);
+            object-fit: contain; /* Ensures full coverage without distortion */
+        }
         
+
+        /* Transparent Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0); /* Fully transparent */
+            z-index: 1000; /* Keeps it above the video */
+            padding: 15px 20px;
+        }
+
+        /* Navbar Text */
+        .navbar-brand {
+            color: #be8b5a !important;
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        /* Logout Button Styling */
+        .logout-btn {
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Page Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            color: white;
+            text-align: center;
+            margin-top: 20vh;
+        }    
+
+
+        /* Geolocation Button */
+.geo-btn {
+    padding: 8px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    background: rgba(0, 150, 255, 0.7);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.geo-btn:hover {
+    background: rgba(0, 150, 255, 1);
+}
+
+/* Location Display */
+.location-display {
+    text-align: center;
+    color: rgb(100, 77, 77);
+    font-size: 18px;
+    margin-top: 20px;
+}
+
 
         .midfont {
             width: 100%;
@@ -108,13 +182,13 @@ body,
             /* Full width */
             height: 800px;
             /* Adjustable height */
-            background-color: #86a788;
+            background-color: #d4a777;
             /* Color of the bar */
             position: relative;
             /* Change to relative for scrolling */
             z-index: 0;
             /* Below the form but above the video */
-            padding: 30px;
+            padding: 50px;
         }
 
 
@@ -183,4 +257,10 @@ body,
 
         .carousel {
             margin-top: 50px;
+        }
+
+        .logout-btn{
+            background-color: rgba(222, 168, 68, 0.955);
+            color: whitesmoke;
+            border-radius: 5px;
         }

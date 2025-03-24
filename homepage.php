@@ -18,44 +18,46 @@ include('connect.php');
 
 
 
-    <link rel="stylesheet" href="hp styles.css">
+    <link rel="stylesheet" href="hpstyles.css">
 
 </head>
 
 <body>
-    <nav>
-        <nav class="navbar navbar-light bg-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">
-                    <img src="rentify-final-logo.jpg" alt="" width="40" height="40" class="d-inline-block align-text-top">
-                    <div style="text-align: center;">
-                <p style="font-size:20px; font-weight: bold;">
-                    Hello <?php
-                            if (isset($_SESSION['email'])) {
-                                $email = $_SESSION['email'];
-                                $query = mysqli_query($conn, "SELECT users.* FROM users WHERE users.email_id='$email'");
+    
+    <video autoplay muted loop id="bgVideo" style=" top: 0;
+            left: 0;
+            width:100%;
+            height: 800px;
+            object-fit: cover;">
+        <source src="rentify-video.mp4" type="video/mp4" >
+        Your browser does not support the video tag.
+    </video>
 
-                                while ($row = mysqli_fetch_array($query)) {
-                                    echo $row['username'];
-                                }
-                            }
-                            ?>
-                </p>
-                <a href="logout.php">Logout</a>
-            </div>
-                </a>
-            </div>
-        </nav>
-        <div class="thevid">
-            <video autoplay muted loop id="bgVideo">
-                <source src="bgVideo.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            
+    <!-- Transparent Navbar -->
+    <nav class="navbar navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" style="font-size: 30px;">
+                <img src="rentify-final-logo.jpg" alt="" width="80" height="80" class="d-inline-block align-text-top">
+                Hello
+                <?php
+                if (isset($_SESSION['email'])) {
+                    $email = $_SESSION['email'];
+                    $query = mysqli_query($conn, "SELECT users.* FROM users WHERE users.email_id='$email'");
+                    while ($row = mysqli_fetch_array($query)) {
+                        echo $row['username'];
+                    }
+                }
+                ?>
+            </a>
+
+            <button class="geo-btn" onclick="getLocation()">📍 Get Location</button>
+            <div class="location-display">
+    <p id="location-text">Location: Not Fetched</p>
+</div>
+            <a href="logout.php"><button class="logout-btn">Logout</button></a>
         </div>
-
-
     </nav>
+    
     <div class="midfont">
         <h3 id="sharefont">Share with Care</h3>
         <!-- <img src="heart.png" id="heart-img" /> -->
@@ -109,17 +111,17 @@ include('connect.php');
                 <!-- Carousel items -->
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="https://via.placeholder.com/80" class="rounded-circle" alt="Customer 1">
+                        <img src="person1.jpg" class="rounded-circle" alt="Customer 1">
                         <h5>John Doe</h5>
                         <p>"Amazing service! I'm extremely satisfied with the product and the customer support."</p>
                     </div>
                     <div class="carousel-item">
-                        <img src="https://via.placeholder.com/80" class="rounded-circle" alt="Customer 2">
+                        <img src="person2.jpg" class="rounded-circle" alt="Customer 2">
                         <h5>Jane Smith</h5>
                         <p>"The quality is top-notch. Fast delivery and a smooth shopping experience!"</p>
                     </div>
                     <div class="carousel-item">
-                        <img src="https://via.placeholder.com/80" class="rounded-circle" alt="Customer 3">
+                        <img src="person3.jpg" class="rounded-circle" alt="Customer 3">
                         <h5>Alex Johnson</h5>
                         <p>"I had some questions, and customer support was quick to assist me. Highly recommend!"</p>
                     </div>
@@ -141,6 +143,7 @@ include('connect.php');
         <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <script src="location.js"></script>
     </div>
 </body>
 
