@@ -1,5 +1,8 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
   include ('connect.php');
   if(isset($_POST['reg_user'])){
     $username=$_POST['username'];

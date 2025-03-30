@@ -1,6 +1,35 @@
 <?php
-include ('connect.php') // Include the script without issues
+session_start();
+ob_start(); 
+include ('connect.php');
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['pwd']; 
+
+    $query = "SELECT * FROM users WHERE email_id='$email' LIMIT 1";
+    $result = $conn->query($query);
+
+    if ($result->num_rows > 0) {
+        $user = $result->fetch_assoc();
+
+        if (password_verify($password, $user['password'])) { // Ensure passwords are hashed
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['username'] = $user['username'];
+
+            echo "Session set successfully. Redirecting...";
+            header("Location: homepage.php");
+            exit();
+        } else {
+            echo "<script>alert('Invalid Credentials'); window.location.href='loginpage.php';</script>";
+        }
+    } else {
+        echo "<script>alert('User Not Found'); window.location.href='loginpage.php';</script>";
+    }
+}
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +46,29 @@ include ('connect.php') // Include the script without issues
         <div class="login-box">
             <h2>Login</h2>
             <form id="form" method="post" action="register.php">
+                <?php
+                if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                    $email = $_POST['email'];
+                    $password = $_POST['pwd'];
+                
+                    $query = "SELECT * FROM users WHERE email_id='$email' AND password='$password'";
+                    $result = mysqli_query($conn, $query);
+                
+                    if (mysqli_num_rows($result) == 1) {
+                        $user = mysqli_fetch_assoc($result);
+                        
+                        // Storing all relevant session details
+                        $_SESSION['user_id'] = $user['id'];
+                        $_SESSION['username'] = $user['username'];
+                        $_SESSION['email'] = $user['email_id'];
+                
+                        header("Location: homepage.php"); // Redirect after successful login
+                        exit();
+                    } else {
+                        echo "Invalid credentials!";
+                    }
+                }
+                ?>
             
                 <!--Username Input-->
                 <div class="input-box">

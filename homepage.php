@@ -1,6 +1,9 @@
 <?php
+
 session_start();
-include('connect.php');
+ob_start(); 
+include("connect.php");
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,7 +40,7 @@ include('connect.php');
     <nav class="navbar navbar-light">
         <div class="container-fluid">
             <a class="navbar-brand" href="#" style="font-size: 30px;">
-                <img src="rentify-final-logo.jpg" alt="" width="80" height="80" class="d-inline-block align-text-top">
+                <img src="rentify-final-logo.jpg" alt="" width="100" height="100" style="border-radius: 50px;" class="d-inline-block align-text-top">
                 Hello
                 <?php
                 if (isset($_SESSION['email'])) {
@@ -46,6 +49,9 @@ include('connect.php');
                     while ($row = mysqli_fetch_array($query)) {
                         echo $row['username'];
                     }
+                }
+                if(isset($_SESSION['user_id'])) {
+                    $user = $_SESSION['user_id'];
                 }
                 ?>
             </a>
@@ -67,10 +73,10 @@ include('connect.php');
         <div class="container">
             <div class="row">
                 <div class="col">
-                    <button class="catalog" id="book" data-hover-text="BOOKS/NOVELS/STUDY MATERIAL"><img src="BOOK.png" class="catalog" /></button>
+                    <a href="page.php"><button class="catalog" id="book" data-hover-text="BOOKS/NOVELS/STUDY MATERIAL"><img src="BOOK.png" class="catalog" /></button></a>
                 </div>
                 <div class="col">
-                    <button class="catalog" id="furniture" data-hover-text="FURNITURE"><img src="FURNITURE.png" class="catalog" /></button>
+                    <a href="furniture.php"><button class="catalog" id="furniture" data-hover-text="FURNITURE"><img src="FURNITURE.png" class="catalog" /></button></a>
                 </div>
 
             </div>
@@ -78,10 +84,10 @@ include('connect.php');
         <div class="container">
             <div class="row">
                 <div class="col">
-                    <button class="catalog" id="decoration" data-hover-text="PARTY DECORATION MATERIAL"><img src="DECORATION.png" class="catalog" /></button>
+                    <a href="decoration.php"><button class="catalog" id="decoration" data-hover-text="PARTY DECORATION MATERIAL"><img src="DECORATION.png" class="catalog" /></button></a>
                 </div>
                 <div class="col">
-                    <button class="catalog" id="sports" data-hover-text="SPORT EQUIPMENTS"><img src="SPORTS.png" class="catalog" /></button>
+                   <a href="sports.php"> <button class="catalog" id="sports" data-hover-text="SPORT EQUIPMENTS"><img src="SPORTS.png" class="catalog" /></button></a>
                 </div>
 
             </div>
