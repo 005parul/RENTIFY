@@ -65,9 +65,9 @@ if(isset($_GET["id"])){
 
     <script>
         const books = [
-            { id: 1, name: "Book A", rent: "30 Rs/day", duration: "7 days", image: "images/the-alchemist.jpeg" },
-            { id: 2, name: "Book B", rent: "40 Rs/day", duration: "5 days", image: "images/the-kite-runner.jpg" },
-            { id: 3, name: "Book C", rent: "40 Rs/day", duration: "10 days", image: "images/better-than-movies.jpeg" }
+            { id: 1, name: "The Alchemist", rent: "30 Rs/day", duration: "7 days", image: "images/the-alchemist.jpeg" },
+            { id: 2, name: "The Kite Runner", rent: "40 Rs/day", duration: "5 days", image: "images/the-kite-runner.jpg" },
+            { id: 3, name: "Better Than Movies", rent: "40 Rs/day", duration: "10 days", image: "images/better-than-movies.jpeg" }
         ];
 
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
