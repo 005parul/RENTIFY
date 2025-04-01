@@ -144,6 +144,53 @@ include("connect.php");
                 </a>
             </div>
         </div>
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="back">
+            <div class="footer-left">
+               
+                <h2>Rentify</h2>
+            </div>
+        </div>
+        <div class="subscribe">
+            <p>Subscribe now</p>
+            <input type="email" placeholder="Your email">
+            <button>Subscribe</button>
+        </div>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Rentify is your trusted platform for renting essentials.
+                  We offer a seamless experience to rent items affordably.
+                Our mission is to make rental services accessible to everyone.</p>
+                  <p> We connect users with verified suppliers for a hassle-free experience.
+                Join us and explore a new way to rent with ease.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact US</h3>
+        
+                <p>We are available 24/7 to assist you with any inquiries or support you may need.
+
+                    For any questions, concerns, or assistance, feel free to reach out to us at any time.
+                     Our team is always ready to provide prompt and reliable support.</p>
+                <P>  Phone number:3245678349</P>
+            </div>
+            <div class="footer-section">
+                <h3>Built By</h3>
+                <p>Parul Bhople</p>
+                <p>Manal Ulde</p>
+                <p>Priya Amrolkar</p>
+                <p>Shreya Mukherjee</p>
+                <div class="social-icons">
+                    <a href="#">&#x1F426;</a>
+                    <a href="#">&#x1F517;</a>
+                    <a href="#">&#x1F4F1;</a>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+    </footer>
 
         <!-- Bootstrap JS & Dependencies -->
         <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

@@ -264,3 +264,74 @@ html, body {
             color: whitesmoke;
             border-radius: 5px;
         }
+        .back{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+
+            background-color: #5f6662;
+            color: black;
+            background: url('images/footer background.png') no-repeat center center fixed;
+            background-size: cover;
+
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .footer-left {
+            display: flex;
+            align-items: center;
+        }
+        .footer-section {
+            margin: 50px;
+            max-width: 300px;
+            text-align: center;
+        }
+        .logo img {
+            width: 100px; /* Adjust the size as needed */
+            margin-right: 10px;
+        }
+        .subscribe {
+            width: 100%;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .subscribe input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 200px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+        .subscribe button {
+            padding: 10px;
+            background-color: #53aa2b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        .social-icons a {
+            color: black;
+            margin: 0 5px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        h3 {
+    color: #e05c1f; /* Change to any color you prefer */
+        }
+        h2 {
+    color: #f5f106; /* Change to any color you prefer */
+        }
+       body p {
+    color: #F8B233;
+    
+}
+

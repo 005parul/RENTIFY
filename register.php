@@ -12,6 +12,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
     $checkEmail="SELECT * FROM users where email_id='$email'";
     $result=$conn->query($checkEmail);
+    if (empty($username) || empty($email) || empty($password)) {
+        echo "<script>alert('All fields are required!'); window.location.href='signup.php';</script>";
+    }
     if($result->num_rows > 0){
         echo "Email address already exists!";
     }

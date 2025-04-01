@@ -57,7 +57,7 @@ if(isset($_GET["id"])){
     </style>
 </head>
 <body>
-    <h1>Category: Books</h1>
+    <h1>Category: Decoration</h1>
     <div class="container" id="books-container">
         <!-- Books will be added dynamically -->
     </div>

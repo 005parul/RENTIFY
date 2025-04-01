@@ -37,6 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
     <link rel="stylesheet" href="lp sp styles.css">
+
     <!-- <script type= "text/javascript" src="script.js" defer></script> -->
 </head>
 
@@ -72,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
                 <!--Username Input-->
                 <div class="input-box">
-                    <input type="email" id="email" name="email" placeholder="Email id" >
+                    <input type="email" id="email" name="email" placeholder="Email id" >  
                 </div>
                
 
@@ -100,6 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             
         </div>   
+     
 </body>
 
 </html>
