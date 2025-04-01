@@ -2,14 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "loginpage.php",
+      "src": "./loginpage.php",
       "use": "@vercel/php"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "loginpage.php"
+      "dest": "./loginpage.php"
     }
   ]
 }
